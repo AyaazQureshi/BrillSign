@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BrillSign — encrypted e-signatures with zero-knowledge privacy.">
+  <title>BrillSign — Sign anything. Reveal nothing.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest: "#123629", forest2: "#1B4937", lime: "#D8F36A",
+          cream: "#F5F6F0", ink: "#14251D", muted: "#68776E"
+        },
+        fontFamily: { sans: ["Manrope", "Arial", "sans-serif"], mono: ["DM Mono", "monospace"] }
+      }}
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Manrope, Arial, sans-serif; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .ring-art { border: 1px solid rgba(216,243,106,.20); border-radius: 9999px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-forest text-white antialiased">
+  <header class="absolute inset-x-0 top-0 z-30">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10" aria-label="Main navigation">
+      <a href="#" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-lime text-forest">b.</span>
+        brill<span class="font-medium">sign</span>
+      </a>
+      <div class="hidden items-center gap-8 text-sm font-semibold text-white/75 md:flex">
+        <a class="transition hover:text-lime" href="#protection">Protection</a>
+        <a class="transition hover:text-lime" href="#how-it-works">How it works</a>
+        <a class="transition hover:text-lime" href="#trust">Trust</a>
+      </div>
+      <a href="https://app.brillsign.com/" class="rounded-full bg-lime px-5 py-3 text-sm font-extrabold text-forest transition hover:bg-white">Start free trial ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative overflow-hidden border-b border-white/10">
+      <div class="pointer-events-none absolute -right-32 top-32 h-[560px] w-[560px] rounded-full border border-white/10"></div>
+      <div class="pointer-events-none absolute -right-16 top-48 h-[420px] w-[420px] rounded-full border border-lime/15"></div>
+      <div class="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[.95fr_1.05fr] lg:px-10">
+        <div class="max-w-2xl">
+          <p class="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[.19em] text-lime">
+            <span class="h-1.5 w-1.5 rounded-full bg-lime"></span> E-signature · Encrypted
+          </p>
+          <h1 class="text-5xl font-extrabold leading-[1.03] tracking-[-.06em] sm:text-6xl lg:text-[4.5rem]">
+            Sign anything.<br><span class="text-lime">Reveal nothing.</span>
+          </h1>
+          <p class="mt-7 max-w-lg text-base leading-8 text-white/70 sm:text-lg">
+            Encrypted e-signatures, with a zero-knowledge mode that keeps documents unreadable even to us.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a href="https://app.brillsign.com/" class="rounded-full bg-lime px-7 py-4 text-sm font-extrabold text-forest transition hover:bg-white">Start free trial ↗</a>
+            <a href="https://www.brillsign.com/" class="rounded-full border border-white/25 px-7 py-4 text-sm font-bold transition hover:border-lime hover:text-lime">Book a demo</a>
+          </div>
+          <p class="mt-4 text-xs text-white/45">No credit card required</p>
+          <div class="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6">
+            <div><p class="font-mono text-xs font-medium text-lime">AES-256</p><p class="mt-2 text-[10px] leading-4 text-white/55">Encrypted on your device</p></div>
+            <div><p class="font-mono text-xs font-medium text-lime">SHA-256</p><p class="mt-2 text-[10px] leading-4 text-white/55">Tamper-evident seal</p></div>
+            <div><p class="font-mono text-xs font-medium text-lime">ESIGN · eIDAS</p><p class="mt-2 text-[10px] leading-4 text-white/55">Legally binding</p></div>
+          </div>
+        </div>
+
+        <!-- Product workspace concept, using the homepage's displayed labels and counts -->
+        <div class="relative mx-auto w-full max-w-[590px]">
+          <div class="absolute -inset-4 rounded-[2rem] border border-white/10"></div>
+          <div class="relative overflow-hidden rounded-2xl border border-[#E4E9E0] bg-[#F8F9F5] text-ink shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#E6EAE3] px-5 py-4">
+              <div class="flex items-center gap-2.5"><span class="grid h-8 w-8 place-items-center rounded-lg bg-forest text-xs font-bold text-lime">b.</span><span class="text-sm font-extrabold">Sign documents</span></div>
+              <div class="flex items-center gap-2 text-[10px] text-muted"><span class="h-2 w-2 rounded-full bg-[#6FA36C]"></span> Secure workspace</div>
+            </div>
+            <div class="grid grid-cols-[116px_1fr] sm:grid-cols-[145px_1fr]">
+              <aside class="min-h-[390px] border-r border-[#E6EAE3] bg-[#F0F2EC] p-3 sm:p-4">
+                <p class="mb-4 font-mono text-[9px] uppercase tracking-widest text-muted">Workspace</p>
+                <div class="space-y-1.5 text-[10px] font-semibold sm:text-[11px]">
+                  <div class="rounded-lg bg-white px-2.5 py-2.5 text-forest shadow-sm">⌂ &nbsp; Home</div>
+                  <div class="px-2.5 py-2.5 text-muted">▤ &nbsp; Templates</div>
+                  <div class="px-2.5 py-2.5 text-muted">▣ &nbsp; Documents</div>
+                  <div class="px-2.5 py-2.5 text-muted">✓ &nbsp; Verify</div>
+                  <div class="px-2.5 py-2.5 text-muted">♧ &nbsp; Teams</div>
+                  <div class="px-2.5 py-2.5 text-muted">◎ &nbsp; Contacts</div>
+                </div>
+                <div class="mt-12 rounded-xl border border-[#DDE2D8] bg-white p-3">
+                  <p class="text-[9px] font-extrabold">Folders</p>
+                  <p class="mt-2 text-[9px] text-muted">＋ General</p>
+                </div>
+              </aside>
+              <div class="p-4 sm:p-6">
+                <div class="flex items-start justify-between gap-2">
+                  <div><p class="text-[9px] text-muted">Business Plan</p><h3 class="mt-1 text-lg font-extrabold tracking-tight">Hello, Jane!</h3></div>
+                  <div class="grid h-8 w-8 place-items-center rounded-full bg-[#E6EBDD] text-[10px] font-bold">JD</div>
+                </div>
+                <div class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div class="rounded-xl border border-[#E6EAE3] bg-white p-2.5"><p class="text-[9px] text-muted">Draft</p><p class="mt-1 text-xl font-extrabold">3</p></div>
+                  <div class="rounded-xl border border-[#E6EAE3] bg-white p-2.5"><p class="text-[9px] text-muted">Signed</p><p class="mt-1 text-xl font-extrabold">14</p></div>
+                  <div class="rounded-xl border border-[#E6EAE3] bg-white p-2.5"><p class="text-[9px] text-muted">Pending</p><p class="mt-1 text-xl font-extrabold">2</p></div>
+                  <div class="rounded-xl border border-[#E6EAE3] bg-white p-2.5"><p class="text-[9px] text-muted">Declined</p><p class="mt-1 text-xl font-extrabold">0</p></div>
+                </div>
+                <div class="mt-5 rounded-xl border border-dashed border-[#BFCBBB] bg-white p-5 text-center">
+                  <div class="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-[#EDF3E3] text-xl text-forest">↑</div>
+                  <p class="mt-3 text-[11px] font-extrabold">Drop documents here to get signed</p>
+                  <button type="button" class="mt-3 rounded-full bg-forest px-4 py-2 text-[10px] font-bold text-white">Upload</button>
+                </div>
+                <div class="mt-5">
+                  <div class="mb-3 flex items-center justify-between"><p class="text-[11px] font-extrabold">Recent templates</p><span class="text-[9px] font-bold text-forest">View all →</span></div>
+                  <div class="space-y-2.5">
+                    <div class="flex items-center gap-2.5 rounded-lg bg-white p-2.5"><span class="grid h-8 w-7 place-items-center rounded bg-[#F0F2EC] text-[8px] font-bold text-forest">PDF</span><div class="min-w-0"><p class="truncate text-[9px] font-bold">Mutual Non-Disclosure Agreement</p><p class="mt-1 text-[8px] text-muted">Bilateral confidentiality agreement</p></div></div>
+                    <div class="flex items-center gap-2.5 rounded-lg bg-white p-2.5"><span class="grid h-8 w-7 place-items-center rounded bg-[#F0F2EC] text-[8px] font-bold text-forest">PDF</span><div class="min-w-0"><p class="truncate text-[9px] font-bold">Software Escrow Agreement</p><p class="mt-1 text-[8px] text-muted">Source code and SaaS workflows</p></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-5 hidden rounded-xl border border-white/15 bg-forest2 px-5 py-4 shadow-xl sm:block">
+            <p class="font-mono text-[9px] uppercase tracking-widest text-lime">Your key · AES-256</p><p class="mt-1 text-sm font-extrabold">Encrypted on your device</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protection" class="border-b border-white/10 bg-[#153D2E] py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-10">
+        <div class="reveal grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
+          <div><p class="font-mono text-[10px] uppercase tracking-[.2em] text-lime">Six pillars. One promise.</p><h2 class="mt-5 max-w-md text-4xl font-extrabold leading-tight tracking-[-.045em] sm:text-5xl">Your agreements stay yours.</h2></div>
+          <div class="flex items-end"><p class="max-w-xl text-base leading-8 text-white/65">How BrillSign protects the agreements you send — from the first upload to the final, verifiable signature.</p></div>
+        </div>
+        <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 sm:grid-cols-2">
+          <article class="reveal bg-[#183F30] p-8 transition hover:bg-[#204B39] sm:p-10">
+            <div class="flex items-center justify-between"><span class="font-mono text-[10px] tracking-widest text-lime">01 / CONTROL</span><span class="text-2xl text-lime">◈</span></div>
+            <h3 class="mt-10 text-2xl font-extrabold">Zero-knowledge mode</h3><p class="mt-4 max-w-md text-sm leading-7 text-white/70">Turn it on: encrypted on your device, and we never hold the key.</p><p class="mt-7 font-mono text-[9px] uppercase tracking-widest text-lime/80">AES-256 · Your key stays yours</p>
+          </article>
+          <article class="reveal bg-[#183F30] p-8 transition hover:bg-[#204B39] sm:p-10">
+            <div class="flex items-center justify-between"><span class="font-mono text-[10px] tracking-widest text-lime">02 / STORAGE</span><span class="text-2xl text-lime">⌘</span></div>
+            <h3 class="mt-10 text-2xl font-extrabold">Decentralised storage</h3><p class="mt-4 max-w-md text-sm leading-7 text-white/70">Split into shards. No single place holds the file.</p><p class="mt-7 font-mono text-[9px] uppercase tracking-widest text-lime/80">Distributed · Resilient</p>
+          </article>
+          <article class="reveal bg-[#183F30] p-8 transition hover:bg-[#204B39] sm:p-10">
+            <div class="flex items-center justify-between"><span class="font-mono text-[10px] tracking-widest text-lime">03 / DOCUMENTS</span><span class="text-2xl text-lime">▤</span></div>
+            <h3 class="mt-10 text-2xl font-extrabold">Document privacy</h3><p class="mt-4 max-w-md text-sm leading-7 text-white/70">Only the people you invite can read it.</p><p class="mt-7 font-mono text-[9px] uppercase tracking-widest text-lime/80">Invite-only access</p>
+          </article>
+          <article class="reveal bg-[#183F30] p-8 transition hover:bg-[#204B39] sm:p-10">
+            <div class="flex items-center justify-between"><span class="font-mono text-[10px] tracking-widest text-lime">04 / INTEGRITY</span><span class="text-2xl text-lime">⛨</span></div>
+            <h3 class="mt-10 text-2xl font-extrabold">Security</h3><p class="mt-4 max-w-md text-sm leading-7 text-white/70">Every completed document is sealed and verifiable.</p><p class="mt-7 font-mono text-[9px] uppercase tracking-widest text-lime/80">SHA-256 · Audit trail</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="bg-[#102D22] py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-10">
+        <div class="reveal max-w-2xl"><p class="font-mono text-[10px] uppercase tracking-[.2em] text-lime">A simple workflow</p><h2 class="mt-5 text-4xl font-extrabold tracking-[-.045em] sm:text-5xl">Upload to sealed, in four steps.</h2><p class="mt-5 text-sm leading-7 text-white/65">The workflow your team knows, encrypted at every step.</p></div>
+        <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal border-t border-white/20 pt-5"><span class="font-mono text-xs text-lime">01</span><h3 class="mt-7 text-xl font-extrabold">Upload</h3><p class="mt-3 text-sm leading-7 text-white/65">Add a PDF or Word document. It is encrypted before upload.</p></div>
+          <div class="reveal border-t border-white/20 pt-5"><span class="font-mono text-xs text-lime">02</span><h3 class="mt-7 text-xl font-extrabold">Prepare</h3><p class="mt-3 text-sm leading-7 text-white/65">Choose the people who need to review and sign.</p></div>
+          <div class="reveal border-t border-white/20 pt-5"><span class="font-mono text-xs text-lime">03</span><h3 class="mt-7 text-xl font-extrabold">Sign</h3><p class="mt-3 text-sm leading-7 text-white/65">Signers open a secure link and sign in their browser.</p></div>
+          <div class="reveal border-t border-white/20 pt-5"><span class="font-mono text-xs text-lime">04</span><h3 class="mt-7 text-xl font-extrabold">Complete</h3><p class="mt-3 text-sm leading-7 text-white/65">The completed document is sealed with a tamper-evident record.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="bg-forest py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-10">
+        <div class="reveal grid overflow-hidden rounded-3xl border border-white/15 bg-[#183F30] lg:grid-cols-[1fr_.8fr]">
+          <div class="p-9 sm:p-14 lg:p-16"><p class="font-mono text-[10px] uppercase tracking-[.2em] text-lime">Trust you can verify</p><h2 class="mt-6 max-w-xl text-4xl font-extrabold leading-tight tracking-[-.045em] sm:text-5xl">Your documents stay yours.</h2><p class="mt-6 max-w-lg text-sm leading-7 text-white/65">Every completed agreement includes evidence that helps you verify document integrity, review signing activity and demonstrate authenticity.</p><div class="mt-9 flex flex-wrap gap-3"><span class="rounded-full border border-white/20 px-4 py-2 text-[10px] font-mono text-white/75">ESIGN Act · US</span><span class="rounded-full border border-white/20 px-4 py-2 text-[10px] font-mono text-white/75">UETA · US</span><span class="rounded-full border border-white/20 px-4 py-2 text-[10px] font-mono text-white/75">eIDAS · EU</span></div><a href="https://app.brillsign.com/" class="mt-9 inline-flex rounded-full bg-lime px-7 py-4 text-sm font-extrabold text-forest transition hover:bg-white">Start free trial ↗</a></div>
+          <div class="relative flex min-h-[300px] items-center justify-center overflow-hidden border-t border-white/10 p-10 lg:border-l lg:border-t-0"><div class="ring-art absolute h-64 w-64"></div><div class="ring-art absolute h-48 w-48"></div><div class="relative grid h-28 w-28 place-items-center rounded-3xl border border-lime/40 bg-white/5 text-5xl text-lime">◈</div><span class="absolute bottom-8 right-8 font-mono text-[9px] uppercase tracking-[.2em] text-white/45">Signed · Sealed · Private</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/15 bg-[#102D22]">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-8 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+      <a href="#" class="text-base font-extrabold tracking-tight text-white">brill<span class="font-medium">sign</span></a>
+      <p>Signed. Sealed. Private.</p>
+      <p>© 2026 BrillSign Technologies Inc.</p>
+    </div>
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
